@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfcff">
+  <title>The sold-out default — Shopify CRO case study</title>
+  <meta name="description" content="Four sizes were in stock, but the page opened on the fifth. How I investigated a Shopify variant selector and tested one change across 10,229 sessions.">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="study.js" defer></script>
+  <noscript>
+    <style>
+      .switch, .menu-button { display: none; }
+      @media (max-width: 47rem) {
+        .masthead { position: static; }
+        .nav-layout { display: grid; gap: .5rem; padding-block: 1rem; height: auto; }
+        nav { display: flex; position: static; gap: 1rem; box-shadow: none; padding: 0; flex-wrap: wrap; }
+        nav a { font-size: .95rem; border: 0; padding: .2rem 0; }
+      }
+    </style>
+  </noscript>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="layers" viewBox="0 0 32 32">
+      <path d="M1 9 16 1.5 31 9 16 16.5Z M1 16l4.5-2.25L16 19l10.5-5.25L31 16l-15 7.5Z M1 23l4.5-2.25L16 26l10.5-5.25L31 23l-15 7.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+    </symbol>
+    <symbol id="outline" viewBox="0 0 200 84">
+      <path d="M168 11C142 -1 54 4 20 22C-14 41 9 74 74 78C125 82 192 68 195 41C197 15 151 6 104 7C55 7 14 19 8 36C2 55 34 68 56 70"/>
+    </symbol>
+    <symbol id="bars" viewBox="0 0 24 24">
+      <path d="M5 20v-6m7 6V4m7 16V9" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="cart" viewBox="0 0 24 24">
+      <path d="M2 3h2.2l3.1 12.3h11.6L22 6.5H5.1"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>
+    </symbol>
+    <symbol id="people" viewBox="0 0 24 24">
+      <circle cx="9" cy="7.3" r="3.6"/><path d="M2 20.5v-1.8a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1.8M16 4a3.6 3.6 0 0 1 0 6.8m2 3.4c2 .55 3.7 2.4 3.7 4.5v1.8"/>
+    </symbol>
+    <symbol id="growth" viewBox="0 0 24 24">
+      <path d="m2 18 7.4-7.5 4.2 4.2L22 6m-6.4 0H22v6.4"/>
+    </symbol>
+    <symbol id="coins" viewBox="0 0 24 24">
+      <ellipse cx="10" cy="5.8" rx="7.8" ry="3.4"/><path d="M2.2 5.8V10c0 2 3.5 3.7 7.5 3.7m-7.5-4V14c0 2.2 3.5 3.8 7.2 3.8M17.8 6v3"/><circle cx="16.5" cy="16.7" r="5.3"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav-layout">
+      <a href="#top" class="wordmark"><svg aria-hidden="true"><use href="#layers"/></svg>Case study</a>
+      <nav aria-label="Case study sections" id="navigation">
+        <a href="#insight">Insight</a>
+        <a href="#change">Change</a>
+        <a href="#results">Results</a>
+      </nav>
+      <div class="discipline">Ecommerce CRO</div>
+      <button class="menu-button" type="button" aria-controls="navigation" aria-expanded="false">Menu<span aria-hidden="true"></span></button>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-grid">
+        <div class="opening">
+          <h1 id="headline" class="enter"><span>Four variants were</span> <span>available. The product</span> <span>page opened on the</span> <span class="accent">one that wasn’t.</span></h1>
+          <p class="intro enter">I tested whether removing a sold-out option from a Shopify product page would lead more shoppers to add to cart and complete a purchase.</p>
+          <div class="actions enter">
+            <a href="#insight" class="primary">Read the case study</a>
+            <a href="#results" class="text-link"><svg class="icon" aria-hidden="true"><use href="#bars"/></svg>View results</a>
+          </div>
+        </div>
+
+        <div class="hero-stage enter">
+          <a class="art" href="assets/before.webp" data-view="before" aria-label="Inspect the original product page and its crossed-out four-layer option">
+            <span class="device" aria-hidden="true">
+              <span class="volume"></span><span class="power"></span>
+              <span class="screen">
+                <img src="assets/before.webp" width="540" height="1075" alt="" fetchpriority="high">
+                <span class="camera"></span>
+              </span>
+            </span>
+            <span class="detail" aria-hidden="true">
+              <span class="detail-window"><img src="assets/before.webp" width="540" height="1075" alt=""></span>
+              <svg class="pen-ring" viewBox="0 0 200 84"><use href="#outline"/></svg>
+            </span>
+            <span class="annotation" aria-hidden="true">Sold out
+              <svg viewBox="0 0 105 104"><path d="M9 5C-2 51 37 82 94 91M70 69q11 15 27 22-13 .5-32 8"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="snapshot" aria-label="A/B test overview. All lifts as reported.">
+      <dl class="wrap highlights">
+        <div data-reveal>
+          <dt><svg class="icon" aria-hidden="true"><use href="#people"/></svg>Test sessions</dt>
+          <dd>10,229</dd>
+        </div>
+        <div data-reveal>
+          <dt><svg class="icon" aria-hidden="true"><use href="#cart"/></svg>Add-to-cart lift</dt>
+          <dd>+18.85<small>%</small></dd>
+        </div>
+        <div data-reveal>
+          <dt><svg class="icon" aria-hidden="true"><use href="#growth"/></svg>Reported conversion lift</dt>
+          <dd>+22.94<small>%</small></dd>
+        </div>
+        <div data-reveal>
+          <dt><svg class="icon" aria-hidden="true"><use href="#coins"/></svg>Revenue per visitor lift</dt>
+          <dd>+34.11<small>%</small></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="block wrap" id="insight" aria-labelledby="insight-title">
+      <div class="investigation split">
+        <div class="prose">
+          <p class="eyebrow" data-reveal>The insight</p>
+          <h2 id="insight-title" data-reveal>Where did the buying decision begin?</h2>
+          <p data-reveal>I reviewed Microsoft Clarity session recordings to see how shoppers used the size selector on a shoe rack page. I wanted to understand what stood between choosing a size and adding it to the cart.</p>
+          <p data-reveal>The four-layer rack came first and was selected on arrival. It was sold out. Anyone ready to buy had to switch to another size, even though all four larger racks were in stock.</p>
+        </div>
+        <figure class="diagram" data-reveal data-state="before">
+          <div class="diagram-top">
+            <h3>Opening selection</h3>
+            <div class="switch" role="group" aria-label="Illustrate the opening selection">
+              <button type="button" aria-pressed="true" data-state-choice="before">Before</button>
+              <button type="button" aria-pressed="false" data-state-choice="after">After</button>
+            </div>
+          </div>
+          <svg class="symbols" aria-hidden="true">
+            <defs>
+              <g id="shelf" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+                <path d="M4 89 40 75l36 14v4l-36 14L4 93Z" fill="currentColor"/>
+                <path d="m4 89 36-14 36 14-36 14Z" fill="var(--shelf, #e3edff)"/>
+              </g>
+            </defs>
+          </svg>
+          <ol class="racks" aria-label="Size options, in layers">
+              <li class="rack rack-4">
+                <svg viewBox="0 0 80 108" aria-hidden="true">
+                  <use href="#shelf" y="0"/><use href="#shelf" y="-10"/><use href="#shelf" y="-20"/><use href="#shelf" y="-30"/>
+                </svg>
+                <span>4 layers</span>
+              </li>
+              <li class="rack rack-5">
+                <svg viewBox="0 0 80 108" aria-hidden="true">
+                  <use href="#shelf" y="0"/><use href="#shelf" y="-10"/><use href="#shelf" y="-20"/><use href="#shelf" y="-30"/><use href="#shelf" y="-40"/>
+                </svg>
+                <span>5 layers</span>
+              </li>
+              <li class="rack rack-6">
+                <svg viewBox="0 0 80 108" aria-hidden="true">
+                  <use href="#shelf" y="0"/><use href="#shelf" y="-10"/><use href="#shelf" y="-20"/><use href="#shelf" y="-30"/><use href="#shelf" y="-40"/><use href="#shelf" y="-50"/>
+                </svg>
+                <span>6 layers</span>
+              </li>
+              <li class="rack rack-7">
+                <svg viewBox="0 0 80 108" aria-hidden="true">
+                  <use href="#shelf" y="0"/><use href="#shelf" y="-10"/><use href="#shelf" y="-20"/><use href="#shelf" y="-30"/><use href="#shelf" y="-40"/><use href="#shelf" y="-50"/><use href="#shelf" y="-60"/>
+                </svg>
+                <span>7 layers</span>
+              </li>
+              <li class="rack rack-8">
+                <svg viewBox="0 0 80 108" aria-hidden="true">
+                  <use href="#shelf" y="0"/><use href="#shelf" y="-10"/><use href="#shelf" y="-20"/><use href="#shelf" y="-30"/><use href="#shelf" y="-40"/><use href="#shelf" y="-50"/><use href="#shelf" y="-60"/><use href="#shelf" y="-70"/>
+                </svg>
+                <span>8 layers</span>
+              </li>
+          </ol>
+          <figcaption aria-live="polite"><span class="stock-icon" aria-hidden="true"></span><span class="diagram-label">The default was sold out.</span></figcaption>
+        </figure>
+      </div>
+      <div class="theory">
+        <h3 class="eyebrow" data-reveal>My hypothesis</h3>
+        <div data-reveal>
+          <h3>Perceived value</h3>
+          <p>Could being sold out make the four-layer rack seem more desirable or better value? If shoppers used it as their benchmark, the larger racks might feel like second choices.</p>
+        </div>
+        <div data-reveal>
+          <h3>Purchase friction</h3>
+          <p>Even without a strong size preference, a shopper had to find an available option. I suspected that extra decision could cost the store sales.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block change" id="change" aria-labelledby="change-title">
+      <div class="wrap">
+        <div class="split change-intro">
+          <div>
+            <p class="eyebrow" data-reveal>The change</p>
+            <h2 id="change-title" data-reveal>Start with a size shoppers could buy.</h2>
+          </div>
+          <div class="prose" data-reveal>
+            <p>Switching the default alone would still leave the sold-out size at the front of the comparison. I wanted to address both possibilities in one test.</p>
+            <p>I removed the four-layer variant in Shopify. The five-layer rack moved from second to first and became the default.</p>
+          </div>
+        </div>
+        <div class="comparison">
+          <figure data-reveal>
+            <a href="assets/before.webp" class="capture" data-view="before" aria-label="View the full original product page">
+              <span class="capture-top"><span>Before <span class="arm">Control A</span></span><svg aria-hidden="true" class="icon"><use href="#expand"/></svg></span>
+              <span class="crop before">
+                <img src="assets/before.webp" width="540" height="1075" alt="Original selector with four layers crossed out, five selected and three more sizes.">
+                <svg class="pen-ring" aria-hidden="true" viewBox="0 0 200 84"><use href="#outline"/></svg>
+              </span>
+            </a>
+            <figcaption>The original screenshot shows five layers selected, with the sold-out four-layer option still listed first.</figcaption>
+          </figure>
+          <figure data-reveal>
+            <a href="assets/after.webp" class="capture" data-view="after" aria-label="View the full revised product page">
+              <span class="capture-top"><span>After <span class="arm">Variation B</span></span><svg aria-hidden="true" class="icon"><use href="#expand"/></svg></span>
+              <span class="crop after">
+                <img src="assets/after.webp" loading="lazy" width="809" height="1600" alt="Revised selector opening with five layers selected, followed by six, seven and eight.">
+                <svg class="pen-ring" aria-hidden="true" viewBox="0 0 200 84"><use href="#outline"/></svg>
+              </span>
+            </a>
+            <figcaption>The revised selector opens on five layers. All four options shown are available to buy.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <div class="block outcome">
+        <div class="wrap">
+          <div class="split results-intro">
+            <div>
+              <p class="eyebrow" data-reveal>A/B test results</p>
+              <h2 id="results-title" data-reveal>More shoppers added to cart. More converted.</h2>
+            </div>
+            <p data-reveal>I ran the test across <strong>10,229 sessions</strong>, with 4,910 in Control A and 5,319 in Variation B. Add-to-cart rate was the primary metric. I also checked whether the lift carried through to purchases.</p>
+          </div>
+          <div class="charts">
+            <article class="chart" data-reveal>
+              <h3>Add-to-cart rate <span class="flag">Primary</span></h3>
+              <p class="lift">+18.85<small>%</small></p>
+              <p class="lift-label">Reported relative lift</p>
+              <dl class="rates">
+                <div><dt>Control A</dt><dd><span class="bar" style="--rate:4.48"></span>4.48%</dd></div>
+                <div><dt>Variation B</dt><dd><span class="bar" style="--rate:5.33"></span>5.33%</dd></div>
+              </dl>
+              <p class="points">+0.85 percentage points</p>
+            </article>
+            <article class="chart" data-reveal>
+              <h3>Conversion rate</h3>
+              <p class="lift">+22.94<small>%</small></p>
+              <p class="lift-label">Reported relative lift</p>
+              <dl class="rates">
+                <div><dt>Control A</dt><dd><span class="bar" style="--rate:2.29"></span>2.29%</dd></div>
+                <div><dt>Variation B</dt><dd><span class="bar" style="--rate:2.81"></span>2.81%</dd></div>
+              </dl>
+              <p class="points">+0.52 percentage points</p>
+            </article>
+          </div>
+          <details class="calculation">
+            <summary>How I calculated the changes <span class="plus" aria-hidden="true"></span></summary>
+            <div class="calculation-text">
+              <p>I subtracted the control rate from the variation rate to get the percentage-point change. For relative lift, I divided that difference by the control rate.</p>
+              <p>Using the displayed conversion rates, (2.81% − 2.29%) ÷ 2.29% gives <strong>+22.71%</strong>. The displayed add-to-cart rates give <strong>+18.97%</strong>. The report lists +22.94% and +18.85% respectively.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="commercial block wrap">
+        <div class="split">
+          <div class="prose">
+            <p class="eyebrow" data-reveal>Commercial impact</p>
+            <h2 data-reveal>What did each visitor bring in?</h2>
+            <p data-reveal>Variation B received 52% of sessions, so I looked beyond total revenue. Revenue per visitor rose from Rs 137.11 to Rs 183.88, a <strong>34.11% increase</strong>. Average order value was also higher.</p>
+          </div>
+          <table data-reveal>
+            <caption class="sr-only">Commercial outcomes in Pakistani rupees</caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Control A</th><th scope="col">Variation B</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Orders</th><td>51</td><td>67</td></tr>
+              <tr><th scope="row">Revenue</th><td>Rs 305,745</td><td>Rs 438,175</td></tr>
+              <tr><th scope="row">Average order value</th><td>Rs 5,995.00</td><td>Rs 6,539.93</td></tr>
+              <tr><th scope="row">Revenue per visitor</th><td>Rs 137.11</td><td>Rs 183.88</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="report" data-reveal>
+          <a href="assets/experiment.webp" class="capture" data-view="report" aria-label="Enlarge the original A/B test report">
+            <span class="capture-top"><span>Original A/B test report</span><svg aria-hidden="true" class="icon"><use href="#expand"/></svg></span>
+            <img src="assets/experiment.webp" width="1706" height="922" loading="lazy" alt="A/B report showing add-to-cart rate as primary, the 48% and 52% session split, orders, revenue, conversion and other outcomes.">
+          </a>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-content">
+      <a href="#top" class="wordmark"><svg aria-hidden="true"><use href="#layers"/></svg>Case study</a>
+      <span class="discipline">Ecommerce CRO</span>
+      <a href="#top" class="back">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="toolbar">
+      <h2 id="viewer-title">Product page</h2>
+      <div class="viewer-tools">
+        <button type="button" class="toggle-zoom">Zoom in</button>
+        <button type="button" class="close" aria-label="Close image viewer" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="canvas" tabindex="0" role="region" aria-label="Image preview"></div>
+    <div class="switch" role="group" aria-label="Choose a product screenshot">
+      <button type="button" aria-pressed="true" data-shot="before">Before</button>
+      <button type="button" aria-pressed="false" data-shot="after">After</button>
+    </div>
+  </dialog>
+</body>
+</html>
